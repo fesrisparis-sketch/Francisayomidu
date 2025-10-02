@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faith Heroic Generation (FHG)</title>
+  <style>
+    /* Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Transparent Header */
+    header {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: linear-gradient(45deg, rgba(106,17,203,0.9), rgba(37,117,252,0.9));
+      color: #fff;
+      z-index: 1000;
+      padding: 10px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      backdrop-filter: blur(8px);
+      transition: background 0.3s ease-in-out;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #ffe082;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .hamburger span {
+      height: 3px;
+      width: 25px;
+      background: #fff;
+      margin: 4px 0;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+    .nav-links-mobile {
+      display: none;
+      flex-direction: column;
+      text-align: center;
+      padding: 10px 0;
+    }
+    .nav-links-mobile a {
+      margin: 10px 0;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+      background: linear-gradient(-45deg, #6a11cb, #2575fc, #6a11cb, #2575fc);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 2.6rem;
+      max-width: 700px;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .hero .btn {
+      background: #ffe082;
+      color: #333;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+      animation: bounce 2s infinite;
+    }
+    .hero .btn:hover {
+      background: #ffb300;
+      transform: translateY(-3px);
+    }
+
+    /* Floating Shapes (VFX) */
+    .shape {
+      position: absolute;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      animation: float 8s infinite ease-in-out;
+    }
+    .shape:nth-child(1) { width: 60px; height: 60px; top: 15%; left: 10%; animation-delay: 0s;}
+    .shape:nth-child(2) { width: 40px; height: 40px; bottom: 20%; left: 20%; animation-delay: 2s;}
+    .shape:nth-child(3) { width: 80px; height: 80px; top: 25%; right: 15%; animation-delay: 4s;}
+    .shape:nth-child(4) { width: 50px; height: 50px; bottom: 15%; right: 25%; animation-delay: 6s;}
+
+    /* Sections */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2 {
+      color: #2575fc;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    /* About Section */
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      align-items: center;
+      text-align: left;
+    }
+    .about img {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card h3 { color: #2575fc; margin-bottom: 12px; }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    /* Callout Highlight */
+    .highlight {
+      background: linear-gradient(45deg, #ffe082, #ffb300);
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      color: #333;
+      font-weight: 500;
+      animation: fadeIn 2s ease;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(45deg, #6a11cb, #2575fc);
+      color: #fff;
+      padding: 25px 15px;
+      text-align: center;
+    }
+    .social a {
+      margin: 0 10px;
+      color: #fff;
+      font-size: 1.2rem;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .social a:hover { color: #ffe082; }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-10px);}
+      60% {transform: translateY(-5px);}
+    }
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      .nav-links {display: none;}
+      .hamburger {display: flex;}
+      .nav-links-mobile {display: none; flex-direction: column; background: #2575fc;}
+      .nav-links-mobile.active {display: flex;}
+      .hero h1 {font-size: 2rem;}
+      .about {text-align: center;}
+    }
+    @media(max-width: 480px) {
+      .hero h1 {font-size: 1.6rem;}
+      .hero p {font-size: 0.9rem;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div class="logo">FHG</div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="training.html">Training</a>
+        <a href="team.html">Team</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+    <div class="nav-links-mobile" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="training.html">Training</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Empowering Generations Through Faith and Training</h1>
+    <p>Join Faith Heroic Generation (FHG) for free training, mentorship, and a community that uplifts you for success.</p>
+    <a href="about.html" class="btn">Get Started</a>
+    <!-- Floating shapes -->
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </section>
+
+  <!-- About Preview -->
+  <section>
+    <h2>Who We Are</h2>
+    <div class="about">
+      <img src="https://via.placeholder.com/500x300" alt="FHG Community">
+      <div>
+        <p>Faith Heroic Generation (FHG) is dedicated to equipping individuals with digital skills, mentorship, and community support to achieve success. Our mission is to empower people with knowledge and opportunities that create lasting impact.</p>
+        <p><b>We believe in faith, growth, and action!</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section>
+    <h2>Our Core Services</h2>
+    <div class="services">
+      <div class="card"><h3>📘 Training</h3><p>Learn freelancing, marketing, and personal development with hands-on projects.</p></div>
+      <div class="card"><h3>🤝 Mentorship</h3><p>Guidance from experts to accelerate your career and business journey.</p></div>
+      <div class="card"><h3>🌍 Community</h3><p>Be part of a supportive network that encourages collaboration and growth.</p></div>
+    </div>
+    <div class="highlight">
+      ✔ 100% Free Access | ✔ Practical Skills | ✔ Career-Ready Training
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Faith Heroic Generation | All Rights Reserved</p>
+    <div class="social">
+      <a href="#">🌐</a>
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+      <a href="#">📸</a>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
